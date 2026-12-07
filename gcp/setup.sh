@@ -89,6 +89,11 @@ attack_group() {
     compute.disks.list|compute.disks.get|\
     compute.disks.getIamPolicy|compute.disks.setIamPolicy)
       echo "Compute Disk Share Exfiltration" ;;
+    compute.instances.create|compute.instances.get|compute.instances.delete|\
+    compute.instances.setMetadata|compute.firewalls.create|compute.firewalls.delete|\
+    compute.disks.create|compute.networks.get|compute.subnetworks.use|\
+    compute.subnetworks.useExternalIp)
+      echo "Compute Engine SA Token Theft and External Use" ;;
     iam.roles.list|resourcemanager.projects.testIamPermissions)
       echo "GCP Permission Discovery" ;;
     pubsub.topics.list|pubsub.topics.getIamPolicy)
@@ -197,6 +202,16 @@ PERMISSIONS=(
   cloudscheduler.locations.list
   cloudscheduler.jobs.create
   cloudscheduler.jobs.delete
+  compute.instances.create
+  compute.instances.get
+  compute.instances.delete
+  compute.instances.setMetadata
+  compute.firewalls.create
+  compute.firewalls.delete
+  compute.disks.create
+  compute.networks.get
+  compute.subnetworks.use
+  compute.subnetworks.useExternalIp
 )
 
 # ── Step 1: confirm project ──────────────────────────────────────────────────
