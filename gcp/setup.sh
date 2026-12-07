@@ -309,7 +309,7 @@ if [[ -z "$AVAILABLE_PERMS" ]]; then
   echo "Permission probe unavailable. Proceeding with the full permission set."
 else
   for perm in "${PERMISSIONS[@]}"; do
-    if ! echo "$AVAILABLE_PERMS" | grep -qx "$perm"; then
+    if ! grep -qx "$perm" <<<"$AVAILABLE_PERMS"; then
       MISSING_PERMS+=("$perm")
     fi
   done
@@ -383,7 +383,7 @@ for i in 1 2 3 4 5 6; do
     break
   fi
   describe_err=$(head -3 "$ERROR_LOG" | tr '\n' ' ')
-  if echo "$describe_err" | grep -qiE "permission|forbidden|denied"; then
+  if grep -qiE "permission|forbidden|denied" <<<"$describe_err"; then
     denied_streak=$((denied_streak + 1))
     if [[ $denied_streak -ge 3 ]]; then
       echo ""
