@@ -90,7 +90,8 @@ attack_group() {
     compute.disks.getIamPolicy|compute.disks.setIamPolicy)
       echo "Compute Disk Share Exfiltration" ;;
     compute.instances.create|compute.instances.get|compute.instances.delete|\
-    compute.instances.setMetadata|compute.firewalls.create|compute.firewalls.delete|\
+    compute.instances.setMetadata|compute.instances.setServiceAccount|\
+    compute.firewalls.create|compute.firewalls.delete|\
     compute.disks.create|compute.networks.get|compute.subnetworks.use|\
     compute.subnetworks.useExternalIp|compute.images.get|compute.images.useReadOnly)
       echo "Compute Engine SA Token Theft and External Use" ;;
@@ -208,6 +209,7 @@ PERMISSIONS=(
   compute.instances.get
   compute.instances.delete
   compute.instances.setMetadata
+  compute.instances.setServiceAccount
   compute.firewalls.create
   compute.firewalls.delete
   compute.disks.create
