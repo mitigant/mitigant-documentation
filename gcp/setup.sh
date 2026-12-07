@@ -89,6 +89,12 @@ attack_group() {
     compute.disks.list|compute.disks.get|\
     compute.disks.getIamPolicy|compute.disks.setIamPolicy)
       echo "Compute Disk Share Exfiltration" ;;
+    compute.instances.create|compute.instances.get|compute.instances.delete|\
+    compute.instances.setMetadata|compute.instances.setServiceAccount|\
+    compute.firewalls.create|compute.firewalls.delete|\
+    compute.disks.create|compute.networks.get|compute.subnetworks.use|\
+    compute.subnetworks.useExternalIp|compute.images.get|compute.images.useReadOnly)
+      echo "Compute Engine SA Token Theft and External Use" ;;
     iam.roles.list|resourcemanager.projects.testIamPermissions)
       echo "GCP Permission Discovery" ;;
     pubsub.topics.list|pubsub.topics.getIamPolicy)
@@ -192,11 +198,24 @@ PERMISSIONS=(
   bigquery.tables.get
   compute.images.list
   compute.images.getIamPolicy
+  compute.images.get
+  compute.images.useReadOnly
   recommender.iamPolicyInsights.list
   essentialcontacts.contacts.list
   cloudscheduler.locations.list
   cloudscheduler.jobs.create
   cloudscheduler.jobs.delete
+  compute.instances.create
+  compute.instances.get
+  compute.instances.delete
+  compute.instances.setMetadata
+  compute.instances.setServiceAccount
+  compute.firewalls.create
+  compute.firewalls.delete
+  compute.disks.create
+  compute.networks.get
+  compute.subnetworks.use
+  compute.subnetworks.useExternalIp
 )
 
 # ── Step 1: confirm project ──────────────────────────────────────────────────
@@ -292,7 +311,7 @@ if [[ -z "$AVAILABLE_PERMS" ]]; then
   echo "Permission probe unavailable. Proceeding with the full permission set."
 else
   for perm in "${PERMISSIONS[@]}"; do
-    if ! echo "$AVAILABLE_PERMS" | grep -qx "$perm"; then
+    if ! grep -qx "$perm" <<<"$AVAILABLE_PERMS"; then
       MISSING_PERMS+=("$perm")
     fi
   done
@@ -366,7 +385,7 @@ for i in 1 2 3 4 5 6; do
     break
   fi
   describe_err=$(head -3 "$ERROR_LOG" | tr '\n' ' ')
-  if echo "$describe_err" | grep -qiE "permission|forbidden|denied"; then
+  if grep -qiE "permission|forbidden|denied" <<<"$describe_err"; then
     denied_streak=$((denied_streak + 1))
     if [[ $denied_streak -ge 3 ]]; then
       echo ""
