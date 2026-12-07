@@ -92,7 +92,7 @@ attack_group() {
     compute.instances.create|compute.instances.get|compute.instances.delete|\
     compute.instances.setMetadata|compute.firewalls.create|compute.firewalls.delete|\
     compute.disks.create|compute.networks.get|compute.subnetworks.use|\
-    compute.subnetworks.useExternalIp)
+    compute.subnetworks.useExternalIp|compute.images.get|compute.images.useReadOnly)
       echo "Compute Engine SA Token Theft and External Use" ;;
     iam.roles.list|resourcemanager.projects.testIamPermissions)
       echo "GCP Permission Discovery" ;;
@@ -197,6 +197,8 @@ PERMISSIONS=(
   bigquery.tables.get
   compute.images.list
   compute.images.getIamPolicy
+  compute.images.get
+  compute.images.useReadOnly
   recommender.iamPolicyInsights.list
   essentialcontacts.contacts.list
   cloudscheduler.locations.list
