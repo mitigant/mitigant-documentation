@@ -83,6 +83,9 @@ attack_group() {
       echo "GCS Object Exfiltration" ;;
     storage.objects.create|storage.objects.delete)
       echo "GCS Bucket Encryption" ;;
+    storage.hmacKeys.create|storage.hmacKeys.get|\
+    storage.hmacKeys.update|storage.hmacKeys.delete)
+      echo "GCS HMAC Key Backdoor" ;;
     secretmanager.secrets.get|secretmanager.secrets.list|\
     secretmanager.versions.access)
       echo "Malicious Secret Retrieval" ;;
@@ -161,6 +164,10 @@ PERMISSIONS=(
   storage.objects.list
   storage.objects.create
   storage.objects.delete
+  storage.hmacKeys.create
+  storage.hmacKeys.get
+  storage.hmacKeys.update
+  storage.hmacKeys.delete
   secretmanager.secrets.get
   secretmanager.secrets.list
   secretmanager.versions.access
